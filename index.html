@@ -9,7 +9,7 @@
     <title>Muhammad Usama | Senior AI Engineer & AI Solution Architect</title>
     <meta name="title" content="Muhammad Usama | Senior AI Engineer & AI Solution Architect">
     <meta name="description"
-        content="Muhammad Usama is a Senior AI Engineer & AI Solution Architect with 3 years of experience specializing in end-to-end AI microservices, multi-agentic apps, RAG pipelines, Computer Vision (OCR/Segmentation), and Gen AI fine-tuning. Available for senior AI roles and technical collaborations.">
+        content="Muhammad Usama is a Senior AI Engineer & AI Solution Architect with 2.5+ years of experience specializing in end-to-end AI microservices, multi-agentic apps, RAG pipelines, Computer Vision (OCR/Segmentation), and Gen AI fine-tuning. Available for senior AI roles and technical collaborations.">
     <meta name="keywords"
         content="Senior AI Engineer, AI Solution Architect, AI Microservices, Multi-Agentic Applications, RAG Pipelines, Computer Vision, OCR, Semantic Segmentation, Gen AI Fine-Tuning, Muhammad Usama">
     <meta name="author" content="Muhammad Usama">
@@ -21,7 +21,7 @@
     <meta property="og:url" content="https://muhammadusama.dev/">
     <meta property="og:title" content="Muhammad Usama | Senior AI Engineer & AI Solution Architect">
     <meta property="og:description"
-        content="Specialist in AI Microservices, Multi-Agentic Apps, RAG, Computer Vision, and Gen AI Fine-Tuning. 5+ years delivering enterprise AI solutions.">
+        content="Specialist in AI Microservices, Multi-Agentic Apps, RAG, Computer Vision, and Gen AI Fine-Tuning. 2.5+ years delivering enterprise AI solutions.">
     <meta property="og:image" content="https://lh3.googleusercontent.com/d/1FPFcLwYAURvLtyJj1wuvh2CRIpj_srWC">
 
     <!-- Twitter -->
@@ -1798,6 +1798,84 @@
             opacity: 0.03;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
         }
+
+        /* CV dropdown */
+        .cv-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .cv-trigger-nav {
+            font-family: inherit;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition-fast);
+        }
+
+        .cv-trigger-nav:hover {
+            color: var(--text-primary);
+        }
+
+        .cv-trigger i.fa-chevron-down {
+            font-size: 0.65rem;
+            transition: var(--transition-fast);
+        }
+
+        .cv-dropdown.open .cv-trigger i.fa-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        .cv-menu {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            min-width: 180px;
+            background: rgba(22, 22, 29, 0.98);
+            border: 1px solid var(--border-medium);
+            border-radius: var(--radius-md);
+            padding: 0.4rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-6px);
+            transition: var(--transition-fast);
+            z-index: 1200;
+            text-align: left;
+        }
+
+        .cv-dropdown.open .cv-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+        }
+
+        .cv-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.65rem 0.9rem;
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .cv-menu a::after {
+            display: none;
+        }
+
+        .cv-menu a:hover {
+            background: var(--accent-glow);
+            color: var(--text-primary);
+        }
     </style>
 
     <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1eyG84LmZde772IR_3tdJ102LbAtay4mn?v=1">
@@ -1824,8 +1902,10 @@
             <li><a href="#expertise">Expertise</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#reviews">Testimonials</a></li>
-            <li><a href="https://drive.google.com/file/d/1eLRSBXp6_HmjqdtM4sJ85Q9JXAYi3Iqz/view?usp=sharing"
-                    target="_blank">Resume</a></li>
+            <li><a href="https://drive.google.com/uc?export=download&id=1QG2Id65bW6b8_LC0Yu_BRgUs8vwR9wmx">Resume
+                    (English)</a></li>
+            <li><a href="https://drive.google.com/uc?export=download&id=1V489AhY-svAtqDIroJOGMPMUoDx7qjGu">Lebenslauf
+                    (Deutsch)</a></li>
             <li><a href="#contact" class="btn btn-primary magnetic">Get In Touch</a></li>
         </ul>
     </div>
@@ -1842,8 +1922,16 @@
                 <li><a href="#expertise">Expertise</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#reviews">Testimonials</a></li>
-                <li><a
-                        href="https://drive.google.com/file/d/1eLRSBXp6_HmjqdtM4sJ85Q9JXAYi3Iqz/view?usp=sharing">Resume</a>
+                <li class="cv-dropdown">
+                    <button class="cv-trigger cv-trigger-nav" type="button" aria-haspopup="true" aria-expanded="false">
+                        Resume <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="cv-menu">
+                        <a href="https://drive.google.com/uc?export=download&id=1QG2Id65bW6b8_LC0Yu_BRgUs8vwR9wmx"><i
+                                class="fas fa-download"></i> English</a>
+                        <a href="https://drive.google.com/uc?export=download&id=1V489AhY-svAtqDIroJOGMPMUoDx7qjGu"><i
+                                class="fas fa-download"></i> Deutsch</a>
+                    </div>
                 </li>
                 <li><a href="#contact" class="btn-nav magnetic">Get In Touch</a></li>
             </ul>
@@ -1879,7 +1967,7 @@
                     </p>
                     <div class="stats-row">
                         <div class="stat-item">
-                            <span class="stat-number" data-target="3">0</span><span class="stat-number">+</span>
+                            <span class="stat-number" data-target="2.5">0</span><span class="stat-number">+</span>
                             <span class="stat-label">Years Experience</span>
                         </div>
                         <div class="stat-item">
@@ -1895,10 +1983,20 @@
                         <a href="#contact" class="btn btn-primary magnetic">
                             <i class="fas fa-paper-plane"></i> Hire Me
                         </a>
-                        <a href="https://docs.google.com/document/d/1AGu9GfQ_Z7eyfMi9m4h3b80h2ld1i-Qn9vtl2COBxxs/export?format=pdf"
-                            class="btn btn-secondary magnetic">
-                            <i class="fas fa-download"></i> Download CV
-                        </a>
+                        <div class="cv-dropdown">
+                            <button class="btn btn-secondary cv-trigger" type="button" aria-haspopup="true"
+                                aria-expanded="false">
+                                <i class="fas fa-download"></i> Download CV <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="cv-menu">
+                                <a
+                                    href="https://drive.google.com/uc?export=download&id=1QG2Id65bW6b8_LC0Yu_BRgUs8vwR9wmx"><i
+                                        class="fas fa-download"></i> English</a>
+                                <a
+                                    href="https://drive.google.com/uc?export=download&id=1V489AhY-svAtqDIroJOGMPMUoDx7qjGu"><i
+                                        class="fas fa-download"></i> Deutsch</a>
+                            </div>
+                        </div>
                         <a href="https://linkedin.com/in/muhammad-usama41/" target="_blank"
                             class="btn btn-secondary magnetic">
                             <i class="fab fa-linkedin"></i> LinkedIn
@@ -1915,7 +2013,7 @@
                         <div class="floating-stat top-left">
                             <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
                             <div>
-                                <strong>3 Years</strong>
+                                <strong>2.5+ Years</strong>
                                 <span style="font-size:0.7rem;color:var(--text-muted);display:block;">Experience</span>
                             </div>
                         </div>
@@ -2243,7 +2341,7 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2026 Muhammad Usama | Lead AI Systems Architect. Engineered for Excellence.</p>
+            <p>&copy; 2026 Muhammad Usama | Senior AI Engineer. Engineered for Excellence.</p>
         </div>
     </footer>
 
@@ -2406,10 +2504,11 @@
         });
 
         // ============================================
-        // Animated Number Counter
+        // Animated Number Counter (supports decimals like 2.5)
         // ============================================
         function animateCounter(element, target, duration = 2000) {
             let start = 0;
+            const isDecimal = !Number.isInteger(target);
             const increment = target / (duration / 16);
             const timer = setInterval(() => {
                 start += increment;
@@ -2417,7 +2516,7 @@
                     element.textContent = target;
                     clearInterval(timer);
                 } else {
-                    element.textContent = Math.floor(start);
+                    element.textContent = isDecimal ? start.toFixed(1) : Math.floor(start);
                 }
             }, 16);
         }
@@ -2462,7 +2561,7 @@
                         // Trigger counter animation for stat numbers
                         const counters = entry.target.querySelectorAll('.stat-number[data-target]');
                         counters.forEach(counter => {
-                            const target = parseInt(counter.getAttribute('data-target'));
+                            const target = parseFloat(counter.getAttribute('data-target'));
                             animateCounter(counter, target);
                         });
                     }, index * 100);
@@ -2583,8 +2682,36 @@
 
         // Trigger initial animations for hero section
         document.querySelectorAll('.stat-number[data-target]').forEach(counter => {
-            const target = parseInt(counter.getAttribute('data-target'));
+            const target = parseFloat(counter.getAttribute('data-target'));
             setTimeout(() => animateCounter(counter, target, 2000), 1500);
+        });
+
+        // ============================================
+        // CV Dropdown (English / Deutsch)
+        // ============================================
+        function closeCvMenus() {
+            document.querySelectorAll('.cv-dropdown.open').forEach(d => {
+                d.classList.remove('open');
+                d.querySelector('.cv-trigger').setAttribute('aria-expanded', 'false');
+            });
+        }
+
+        document.querySelectorAll('.cv-dropdown').forEach(dd => {
+            const trigger = dd.querySelector('.cv-trigger');
+            trigger.addEventListener('click', e => {
+                e.stopPropagation();
+                const willOpen = !dd.classList.contains('open');
+                closeCvMenus();
+                if (willOpen) {
+                    dd.classList.add('open');
+                    trigger.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
+        document.addEventListener('click', closeCvMenus);
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') closeCvMenus();
         });
     </script>
 </body>
